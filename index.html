@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Study App - 5th Grade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f7ff;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4a90e2, #63b3ed);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid #2c5282;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .nav {
+            display: flex;
+            background-color: #2c5282;
+            overflow-x: auto;
+        }
+        
+        .nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            white-space: nowrap;
+            transition: background-color 0.3s;
+        }
+        
+        .nav button:hover {
+            background-color: #4a90e2;
+        }
+        
+        .nav button.active {
+            background-color: #63b3ed;
+            font-weight: bold;
+        }
+        
+        .content {
+            padding: 25px;
+            min-height: 500px;
+        }
+        
+        .topic {
+            display: none;
+        }
+        
+        .topic.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        h2 {
+            color: #2c5282;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #63b3ed;
+            padding-bottom: 8px;
+        }
+        
+        h3 {
+            color: #4a90e2;
+            margin: 15px 0 10px;
+        }
+        
+        .explanation {
+            background-color: #ebf8ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #4a90e2;
+        }
+        
+        .examples {
+            background-color: #f0fff4;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #38a169;
+        }
+        
+        .example-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        
+        .example-table th, .example-table td {
+            border: 1px solid #cbd5e0;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .example-table th {
+            background-color: #e2e8f0;
+        }
+        
+        .activity {
+            background-color: #fffaf0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px dashed #ed8936;
+        }
+        
+        .activity h3 {
+            color: #ed8936;
+        }
+        
+        .vocabulary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .vocab-card {
+            background-color: #f7fafc;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        
+        .vocab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .english-word {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #2d3748;
+        }
+        
+        .spanish-translation {
+            color: #4a5568;
+            margin-top: 5px;
+        }
+        
+        .exercise {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #f7fafc;
+            border-radius: 8px;
+        }
+        
+        .exercise input {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            width: 200px;
+        }
+        
+        .exercise button {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .exercise button:hover {
+            background-color: #2c5282;
+        }
+        
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .correct {
+            background-color: #c6f6d5;
+            color: #22543d;
+        }
+        
+        .incorrect {
+            background-color: #fed7d7;
+            color: #742a2a;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #2d3748;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav {
+                flex-wrap: wrap;
+            }
+            
+            .nav button {
+                flex: 1 0 50%;
+            }
+            
+            .vocabulary-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>English Study App</h1>
+            <div class="subtitle">5th Grade - 10 years old</div>
+        </header>
+        
+        <div class="nav">
+            <button class="nav-btn active" data-topic="simple-present">Simple Present</button>
+            <button class="nav-btn" data-topic="modal-verbs">Modal Verbs</button>
+            <button class="nav-btn" data-topic="verb-to-be">Verb To Be</button>
+            <button class="nav-btn" data-topic="simple-past">Simple Past</button>
+            <button class="nav-btn" data-topic="adverbs">Adverbs of Manner</button>
+            <button class="nav-btn" data-topic="vocabulary">Vocabulary</button>
+            <button class="nav-btn" data-topic="halloween">Halloween</button>
+            <button class="nav-btn" data-topic="clothing">Clothing</button>
+        </div>
+        
+        <div class="content">
+            <!-- Simple Present Topic -->
+            <div class="topic active" id="simple-present">
+                <h2>Simple Present Tense</h2>
+                
+                <div class="explanation">
+                    <h3>Meaning and Use</h3>
+                    <p>We use this tense to express things (actions) in the present.</p>
+                    <p><strong>Structure:</strong> Subject + Verb + Complement</p>
+                </div>
+                
+                <div class="examples">
+                    <h3>Affirmative Sentences</h3>
+                    <p>Add <strong>(s)</strong> to the verb in sentences with third person (he, she, it):</p>
+                    <table class="example-table">
+                        <tr>
+                            <th>Subject</th>
+                            <th>Verb</th>
+                            <th>Complement</th>
+                        </tr>
+                        <tr>
+                            <td>I</td>
+                            <td>run</td>
+                            <td>in the park</td>
+                        </tr>
+                        <tr>
+                            <td>He</td>
+                            <td>runs</td>
+                            <td>in the park</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="examples">
+                    <h3>Negative Sentences</h3>
+                    <p>Use <strong>don't</strong> or <strong>doesn't</strong> + base verb:</p>
+                    <table class="example-table">
+                        <tr>
+                            <th>Subject</th>
+                            <th>Auxiliary</th>
+                            <th>Verb</th>
+                            <th>Complement</th>
+                        </tr>
+                        <tr>
+                            <td>I</td>
+                            <td>don't</td>
+                            <td>run</td>
+                            <td>in the park</td>
+                        </tr>
+                        <tr>
+                            <td>She</td>
+                            <td>doesn't</td>
+                            <td>run</td>
+                            <td>in the school</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="examples">
+                    <h3>Questions</h3>
+                    <p>Structure: <strong>Do/Does + Subject + Verb + Complement + ?</strong></p>
+                    <p>Example: <em>Does she run in the park?</em> → <em>Yes, she does.</em></p>
+                </div>
+                
+                <div class="activity">
+                    <h3>Activity</h3>
+                    <p>Complete and write 2 sentences in affirmative, 2 sentences in negative form and 1 question with its answer.</p>
+                    
+                    <div class="exercise">
+                        <p><strong>Affirmative:</strong></p>
+                        <p>1. He <input type="text" id="affirm1" placeholder="verb"> in the school.</p>
+                        <p>2. She <input type="text" id="affirm2" placeholder="verb"> in the school.</p>
+                        
+                        <p><strong>Negative:</strong></p>
+                        <p>1. I <input type="text" id="neg1" placeholder="don't/doesn't + verb"> in the school.</p>
+                        <p>2. I <input type="text" id="neg2" placeholder="don't/doesn't + verb"> books.</p>
+                        
+                        <p><strong>Question:</strong></p>
+                        <p><input type="text" id="question" placeholder="Do/Does + subject + verb...?"> 
+                        Answer: <input type="text" id="answer" placeholder="Yes/No answer"></p>
+                        
+                        <button onclick="checkSimplePresent()">Check Answers</button>
+                        <div id="simple-present-result" class="result"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal Verbs Topic -->
+            <div class="topic" id="modal-verbs">
+                <h2>Modal Verbs</h2>
+                
+                <div class="explanation">
+                    <p>Modal verbs show possibility, ability, or necessity.</p>
+                </div>
+                
+                <div class="examples">
+                    <h3>Must</h3>
+                    <p>We use it to indicate a necessity or obligation.</p>
+                    <p><strong>Example:</strong> You must do your homework.</p>
+                </div>
+                
+                <div class="examples">
+                    <h3>Could</h3>
+                    <p>We use it to express possibility or past ability.</p>
+                    <p><strong>Example:</strong> He couldn't work, because his computer is broken.</p>
+                    <p><strong>Example:</strong> We couldn't play volleyball yesterday.</p>
+                </div>
+                
+                <div class="activity">
+                    <h3>Practice</h3>
+                    <p>Complete the sentences with "must" or "could":</p>
+                    
+                    <div class="exercise">
+                        <p>1. You <input type="text" id="modal1"> study for the test tomorrow.</p>
+                        <p>2. I <input type="text" id="modal2"> speak French when I was younger.</p>
+                        <p>3. She <input type="text" id="modal3"> finish her project by Friday.</p>
+                        <p>4. They <input type="text" id="modal4"> go to the beach if the weather is nice.</p>
+                        
+                        <button onclick="checkModalVerbs()">Check Answers</button>
+                        <div id="modal-verbs-result" class="result"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Verb To Be Topic -->
+            <div class="topic" id="verb-to-be">
+                <h2>Verb "To Be"</h2>
+                
+                <div class="explanation">
+                    <p>This verb translates to "ser/estar" in Spanish. Its conjugations depend on the subject in the sentence.</p>
+                </div>
+                
+                <div class="examples">
+                    <h3>Present Tense</h3>
+                    <table class="example-table">
+                        <tr>
+                            <th>Subject</th>
+                            <th>Verb "To Be"</th>
+                        </tr>
+                        <tr>
+                            <td>I</td>
+                            <td>am</td>
+                        </tr>
+                        <tr>
+                            <td>You</td>
+                            <td>are</td>
+                        </tr>
+                        <tr>
+                            <td>We</td>
+                            <td>are</td>
+                        </tr>
+                        <tr>
+                            <td>They</td>
+                            <td>are</td>
+                        </tr>
+                        <tr>
+                            <td>He/She/It</td>
+                            <td>is</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="examples">
+                    <h3>Simple Past</h3>
+                    <p>We use this tense to talk about actions that happened in the past, or to express emotions, feelings or emotional states.</p>
+                    <table class="example-table">
+                        <tr>
+                            <th>Subject</th>
+                            <th>Verb "To Be"</th>
+                        </tr>
+                        <tr>
+                            <td>I</td>
+                            <td>was</td>
+                        </tr>
+                        <tr>
+                            <td>You</td>
+                            <td>were</td>
+                        </tr>
+                        <tr>
+                            <td>We</td>
+                            <td>were</td>
+                        </tr>
+                        <tr>
+                            <td>They</td>
+                            <td>were</td>
+                        </tr>
+                        <tr>
+                            <td>He/She/It</td>
+                            <td>was</td>
+                        </tr>
+                    </table>
+                    <p><strong>Examples:</strong> I was happy. We were in the pool.</p>
+                </div>
+                
+                <div class="activity">
+                    <h3>Activity</h3>
+                    <p>Complete the sentences with the correct form of the verb "to be":</p>
+                    
+                    <div class="exercise">
+                        <p>1. I <input type="text" id="tobe1"> happy yesterday.</p>
+                        <p>2. They <input type="text" id="tobe2"> in the classroom now.</p>
+                        <p>3. She <input type="text" id="tobe3"> my best friend.</p>
+                        <p>4. We <input type="text" id="tobe4"> at the park last Sunday.</p>
+                        
+                        <button onclick="checkToBe()">Check Answers</button>
+                        <div id="verb-to-be-result" class="result"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Simple Past Topic -->
+            <div class="topic" id="simple-past">
+                <h2>Simple Past - Regular Verbs</h2>
+                
+                <div class="explanation">
+                    <p>Regular verbs follow a pattern. You can usually form the past tense by adding the suffix <strong>-ed</strong> to the end of the verb.</p>
+                </div>
+                
+                <div class="examples">
+                    <h3>Affirmative Form</h3>
+                    <p>Play → Played: I played in the park</p>
+                    <p>Jump → Jumped: She jumped in her bed</p>
+                    <p>Pay → Payed: They payed in the store</p>
+                </div>
+                
+                <div class="examples">
+                    <h3>Negative Form</h3>
+                    <p>Use <strong>didn't</strong> + base verb (no -ed):</p>
+                    <p>I didn't play in the park</p>
+                    <p>She didn't jump in her bed</p>
+                    <p>They didn't pay in the store</p>
+                </div>
+                
+                <div class="examples">
+                    <h3>Interrogative Form</h3>
+                    <p>Structure: <strong>Did + subject + base verb + ?</strong></p>
+                    <p>Did I play in the park?</p>
+                    <p>Did she jump in the bed?</p>
+                    <p>Did they pay in the store?</p>
+                </div>
+                
+                <div class="activity">
+                    <h3>Activity</h3>
+                    <p>Write the following verbs in past tense:</p>
+                    
+                    <div class="exercise">
+                        <p>a) Play - <input type="text" id="past1"></p>
+                        <p>b) Wash - <input type="text" id="past2"></p>
+                        <p>c) Study - <input type="text" id="past3"></p>
+                        <p>d) Visit - <input type="text" id="past4"></p>
+                        <p>e) Clean - <input type="text" id="past5"></p>
+                        <p>f) Cook - <input type="text" id="past6"></p>
+                        
+                        <button onclick="checkSimplePast()">Check Answers</button>
+                        <div id="simple-past-result" class="result"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Adverbs of Manner Topic -->
+            <div class="topic" id="adverbs">
+                <h2>Adverbs of Manner</h2>
+                
+                <div class="explanation">
+                    <p>We use adverbs of manner to talk about how an action is performed. They explain the way something happens.</p>
+                    <p>Most adverbs are created by adding <strong>-ly</strong> to an adjective.</p>
+                </div>
+                
+                <div class="examples">
+                    <h3>Examples</h3>
+                    <p>She sings <strong>beautifully</strong></p>
+                    <p>He ran <strong>quickly</strong></p>
+                    <p>They speak English <strong>fluently</strong></p>
+                </div>
+                
+                <div class="activity">
+                    <h3>Practice</h3>
+                    <p>Create adverbs from these adjectives:</p>
+                    
+                    <div class="exercise">
+                        <p>Quick - <input type="text" id="adv1"></p>
+                        <p>Happy - <input type="text" id="adv2"></p>
+                        <p>Loud - <input type="text" id="adv3"></p>
+                        <p>Careful - <input type="text" id="adv4"></p>
+                        <p>Slow - <input type="text" id="adv5"></p>
+                        
+                        <button onclick="checkAdverbs()">Check Answers</button>
+                        <div id="adverbs-result" class="result"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vocabulary Topic -->
+            <div class="topic" id="vocabulary">
+                <h2>Vocabulary - Musical Instruments</h2>
+                
+                <div class="vocabulary-grid">
+                    <div class="vocab-card">
+                        <div class="english-word">Guitar</div>
+                        <div class="spanish-translation">Guitarra</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Flute</div>
+                        <div class="spanish-translation">Flauta</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Piano</div>
+                        <div class="spanish-translation">Piano</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Drums</div>
+                        <div class="spanish-translation">Batería</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Trumpet</div>
+                        <div class="spanish-translation">Trompeta</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Keyboard</div>
+                        <div class="spanish-translation">Teclado</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Violin</div>
+                        <div class="spanish-translation">Violín</div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 30px;">Greetings</h3>
+                <div class="vocabulary-grid">
+                    <div class="vocab-card">
+                        <div class="english-word">Hi / Hello</div>
+                        <div class="spanish-translation">Hola</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">How are you?</div>
+                        <div class="spanish-translation">¿Cómo estás?</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">What's up?</div>
+                        <div class="spanish-translation">¿Qué tal?</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Goodbye / Bye</div>
+                        <div class="spanish-translation">Adiós / Chao</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">See you later</div>
+                        <div class="spanish-translation">Hasta luego</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Take care</div>
+                        <div class="spanish-translation">Cuídate</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Halloween Topic -->
+            <div class="topic" id="halloween">
+                <h2>Halloween Vocabulary</h2>
+                
+                <div class="vocabulary-grid">
+                    <div class="vocab-card">
+                        <div class="english-word">Black cat</div>
+                        <div class="spanish-translation">Gato negro</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Spider</div>
+                        <div class="spanish-translation">Araña</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Mummy</div>
+                        <div class="spanish-translation">Momia</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Zombie</div>
+                        <div class="spanish-translation">Zombie</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Vampire</div>
+                        <div class="spanish-translation">Vampiro</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Candy</div>
+                        <div class="spanish-translation">Dulce</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Potion</div>
+                        <div class="spanish-translation">Poción</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Costume</div>
+                        <div class="spanish-translation">Disfraz</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Boo</div>
+                        <div class="spanish-translation">Susto</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Ghost</div>
+                        <div class="spanish-translation">Fantasma</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Fall</div>
+                        <div class="spanish-translation">Caer / Otoño</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Frankenstein</div>
+                        <div class="spanish-translation">Frankenstein</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Pumpkin</div>
+                        <div class="spanish-translation">Calabaza</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Skeleton</div>
+                        <div class="spanish-translation">Esqueleto</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Witch</div>
+                        <div class="spanish-translation">Bruja</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Broom</div>
+                        <div class="spanish-translation">Escoba</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Bat</div>
+                        <div class="spanish-translation">Murciélago</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Clothing Topic -->
+            <div class="topic" id="clothing">
+                <h2>Clothing Vocabulary</h2>
+                
+                <div class="vocabulary-grid">
+                    <div class="vocab-card">
+                        <div class="english-word">Jacket</div>
+                        <div class="spanish-translation">Chaqueta</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Sweater</div>
+                        <div class="spanish-translation">Suéter</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Coat</div>
+                        <div class="spanish-translation">Abrigo</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Hoodie</div>
+                        <div class="spanish-translation">Sudadera con capucha</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Pants</div>
+                        <div class="spanish-translation">Pantalones</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Jeans</div>
+                        <div class="spanish-translation">Pantalones de mezclilla</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Shoes</div>
+                        <div class="spanish-translation">Zapatos</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Sneakers</div>
+                        <div class="spanish-translation">Tenis</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">T-shirt</div>
+                        <div class="spanish-translation">Camiseta</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Shirt</div>
+                        <div class="spanish-translation">Camisa</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Blouse</div>
+                        <div class="spanish-translation">Blusa</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Shorts</div>
+                        <div class="spanish-translation">Pantalones cortos</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Skirt</div>
+                        <div class="spanish-translation">Falda</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Socks</div>
+                        <div class="spanish-translation">Calcetines</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Raincoat</div>
+                        <div class="spanish-translation">Impermeable</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Sandals</div>
+                        <div class="spanish-translation">Sandalias</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Heels</div>
+                        <div class="spanish-translation">Tacones</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Hat</div>
+                        <div class="spanish-translation">Sombrero</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Cap</div>
+                        <div class="spanish-translation">Gorra</div>
+                    </div>
+                    <div class="vocab-card">
+                        <div class="english-word">Dress</div>
+                        <div class="spanish-translation">Vestido</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>English Study App for 5th Grade - Based on class notes from September to November 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation between topics
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons and topics
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.topic').forEach(topic => topic.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Show corresponding topic
+                const topicId = this.getAttribute('data-topic');
+                document.getElementById(topicId).classList.add('active');
+            });
+        });
+        
+        // Check answers for Simple Present
+        function checkSimplePresent() {
+            const affirm1 = document.getElementById('affirm1').value.toLowerCase();
+            const affirm2 = document.getElementById('affirm2').value.toLowerCase();
+            const neg1 = document.getElementById('neg1').value.toLowerCase();
+            const neg2 = document.getElementById('neg2').value.toLowerCase();
+            const question = document.getElementById('question').value.toLowerCase();
+            const answer = document.getElementById('answer').value.toLowerCase();
+            
+            let correct = 0;
+            let total = 6;
+            let feedback = "";
+            
+            if (affirm1 === "runs" || affirm1 === "plays" || affirm1 === "studies") correct++;
+            else feedback += "Affirmative 1: Try 'runs', 'plays', or 'studies'<br>";
+            
+            if (affirm2 === "reads" || affirm2 === "studies" || affirm2 === "writes") correct++;
+            else feedback += "Affirmative 2: Try 'reads', 'studies', or 'writes'<br>";
+            
+            if (neg1.includes("don't") || neg1.includes("doesn't")) correct++;
+            else feedback += "Negative 1: Use 'don't' or 'doesn't'<br>";
+            
+            if (neg2.includes("don't read") || neg2.includes("don't like") || neg2.includes("doesn't read")) correct++;
+            else feedback += "Negative 2: Try 'don't read' or similar<br>";
+            
+            if (question.includes("does") && question.includes("?")) correct++;
+            else feedback += "Question: Should start with 'Does' and end with '?'<br>";
+            
+            if (answer.includes("yes") || answer.includes("no")) correct++;
+            else feedback += "Answer: Should be 'Yes, she does' or 'No, she doesn't'<br>";
+            
+            const result = document.getElementById('simple-present-result');
+            result.innerHTML = `<strong>${correct}/${total} correct!</strong><br>${feedback}`;
+            result.className = correct === total ? 'result correct' : 'result incorrect';
+            result.style.display = 'block';
+        }
+        
+        // Check answers for Modal Verbs
+        function checkModalVerbs() {
+            const modal1 = document.getElementById('modal1').value.toLowerCase();
+            const modal2 = document.getElementById('modal2').value.toLowerCase();
+            const modal3 = document.getElementById('modal3').value.toLowerCase();
+            const modal4 = document.getElementById('modal4').value.toLowerCase();
+            
+            let correct = 0;
+            let total = 4;
+            let feedback = "";
+            
+            if (modal1 === "must") correct++;
+            else feedback += "Sentence 1: Use 'must' for necessity<br>";
+            
+            if (modal2 === "could") correct++;
+            else feedback += "Sentence 2: Use 'could' for past ability<br>";
+            
+            if (modal3 === "must") correct++;
+            else feedback += "Sentence 3: Use 'must' for obligation<br>";
+            
+            if (modal4 === "could") correct++;
+            else feedback += "Sentence 4: Use 'could' for possibility<br>";
+            
+            const result = document.getElementById('modal-verbs-result');
+            result.innerHTML = `<strong>${correct}/${total} correct!</strong><br>${feedback}`;
+            result.className = correct === total ? 'result correct' : 'result incorrect';
+            result.style.display = 'block';
+        }
+        
+        // Check answers for Verb To Be
+        function checkToBe() {
+            const tobe1 = document.getElementById('tobe1').value.toLowerCase();
+            const tobe2 = document.getElementById('tobe2').value.toLowerCase();
+            const tobe3 = document.getElementById('tobe3').value.toLowerCase();
+            const tobe4 = document.getElementById('tobe4').value.toLowerCase();
+            
+            let correct = 0;
+            let total = 4;
+            let feedback = "";
+            
+            if (tobe1 === "was") correct++;
+            else feedback += "Sentence 1: Use 'was' for past (I)<br>";
+            
+            if (tobe2 === "are") correct++;
+            else feedback += "Sentence 2: Use 'are' for present (They)<br>";
+            
+            if (tobe3 === "is") correct++;
+            else feedback += "Sentence 3: Use 'is' for present (She)<br>";
+            
+            if (tobe4 === "were") correct++;
+            else feedback += "Sentence 4: Use 'were' for past (We)<br>";
+            
+            const result = document.getElementById('verb-to-be-result');
+            result.innerHTML = `<strong>${correct}/${total} correct!</strong><br>${feedback}`;
+            result.className = correct === total ? 'result correct' : 'result incorrect';
+            result.style.display = 'block';
+        }
+        
+        // Check answers for Simple Past
+        function checkSimplePast() {
+            const past1 = document.getElementById('past1').value.toLowerCase();
+            const past2 = document.getElementById('past2').value.toLowerCase();
+            const past3 = document.getElementById('past3').value.toLowerCase();
+            const past4 = document.getElementById('past4').value.toLowerCase();
+            const past5 = document.getElementById('past5').value.toLowerCase();
+            const past6 = document.getElementById('past6').value.toLowerCase();
+            
+            let correct = 0;
+            let total = 6;
+            let feedback = "";
+            
+            if (past1 === "played") correct++;
+            else feedback += "Play → Played<br>";
+            
+            if (past2 === "washed") correct++;
+            else feedback += "Wash → Washed<br>";
+            
+            if (past3 === "studied") correct++;
+            else feedback += "Study → Studied<br>";
+            
+            if (past4 === "visited") correct++;
+            else feedback += "Visit → Visited<br>";
+            
+            if (past5 === "cleaned") correct++;
+            else feedback += "Clean → Cleaned<br>";
+            
+            if (past6 === "cooked") correct++;
+            else feedback += "Cook → Cooked<br>";
+            
+            const result = document.getElementById('simple-past-result');
+            result.innerHTML = `<strong>${correct}/${total} correct!</strong><br>${feedback}`;
+            result.className = correct === total ? 'result correct' : 'result incorrect';
+            result.style.display = 'block';
+        }
+        
+        // Check answers for Adverbs
+        function checkAdverbs() {
+            const adv1 = document.getElementById('adv1').value.toLowerCase();
+            const adv2 = document.getElementById('adv2').value.toLowerCase();
+            const adv3 = document.getElementById('adv3').value.toLowerCase();
+            const adv4 = document.getElementById('adv4').value.toLowerCase();
+            const adv5 = document.getElementById('adv5').value.toLowerCase();
+            
+            let correct = 0;
+            let total = 5;
+            let feedback = "";
+            
+            if (adv1 === "quickly") correct++;
+            else feedback += "Quick → Quickly<br>";
+            
+            if (adv2 === "happily") correct++;
+            else feedback += "Happy → Happily<br>";
+            
+            if (adv3 === "loudly") correct++;
+            else feedback += "Loud → Loudly<br>";
+            
+            if (adv4 === "carefully") correct++;
+            else feedback += "Careful → Carefully<br>";
+            
+            if (adv5 === "slowly") correct++;
+            else feedback += "Slow → Slowly<br>";
+            
+            const result = document.getElementById('adverbs-result');
+            result.innerHTML = `<strong>${correct}/${total} correct!</strong><br>${feedback}`;
+            result.className = correct === total ? 'result correct' : 'result incorrect';
+            result.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
